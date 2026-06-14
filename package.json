@@ -1,0 +1,69 @@
+{
+  "name": "n8n-nodes-regulatory-intelligence",
+  "version": "1.0.0",
+  "description": "N8n community node for Regulatory Intelligence API - Track Federal Register, regulations.gov, and state regulations. Extract compliance requirements, deadlines, and Bluebook citations for AI agent workflows.",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "regulatory",
+    "compliance",
+    "federal-register",
+    "regulations-gov",
+    "AI agents",
+    "RAG",
+    "LangChain",
+    "citations",
+    "Bluebook",
+    "SB 25B-004",
+    "GovCon"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/aisolutionist/n8n-nodes-regulatory-intelligence",
+  "author": {
+    "name": "AI Solutionist",
+    "email": "jason@jasonpellerin.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jason-pellerin/n8n-nodes-regulatory-intelligence.git"
+  },
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc && npm run copy-icons",
+    "copy-icons": "cp nodes/RegulatoryIntelligence/regulatoryIntelligence.svg dist/nodes/RegulatoryIntelligence/",
+    "dev": "tsc --watch",
+    "format": "prettier nodes credentials --write",
+    "lint": "eslint nodes credentials --ext .ts --fix",
+    "lintcheck": "eslint nodes credentials --ext .ts",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/ApifyApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/RegulatoryIntelligence/RegulatoryIntelligence.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.56.0",
+    "eslint-plugin-n8n-nodes-base": "^1.16.0",
+    "gulp": "^4.0.2",
+    "n8n-workflow": "^1.0.0",
+    "prettier": "^3.2.0",
+    "typescript": "^5.3.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
